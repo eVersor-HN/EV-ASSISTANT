@@ -21,7 +21,7 @@ Updating: installs over LLM 0.14.2 and newer (former name) and keeps all chats. 
 
 ```
 EV-ASSISTANT-0.44.0-arm64.apk
-26e5ce22cd2b468e5044657e6f83ec2ce1abc0595b6a36fb94c699c1b6af3bee
+13f4bccbc04dee61c6e393c1eaec500740000db42ebb1d2214de53875230abe5
 ```
 
 ```
