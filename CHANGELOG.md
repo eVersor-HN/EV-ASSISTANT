@@ -16,6 +16,7 @@
 - gpt-oss reasoning is shown as a collapsed reasoning block.
 
 ### Changed
+- Renamed from LLM to EV-ASSISTANT; new default look and app icon.
 - Inference engine updated from llama.cpp b10015 to 1.2.0.
 - Expert cache keeps frequently used experts (decayed frequency instead of least recently used) and shrinks itself when Android reclaims its memory.
 - The welcome dialog and the reply-length question for new chats are removed.

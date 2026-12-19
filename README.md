@@ -4,6 +4,8 @@ AI chat for Android that runs on the device. Automatic CPU and NPU selection, mo
 
 Version 0.44.0 · Android (arm64) · Proprietary · active
 
+![](docs/screenshot.png)
+
 ## Download
 
 https://github.com/eVersor-HN/EV-ASSISTANT/releases/download/v0.44.0/EV-ASSISTANT-0.44.0-arm64.apk
