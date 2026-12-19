@@ -1,31 +1,31 @@
-# LLM
+# EV-ASSISTANT
 
-AI chat for Android that runs on the device. 50 built-in cards, models larger than free memory, local API server. Offline, no account, no telemetry. Proprietary.
+AI chat for Android that runs on the device. Automatic CPU and NPU selection, models larger than free memory, 50 built-in cards. Offline, no account, no telemetry. Proprietary.
 
-Version 0.43.0 · Android (arm64) · Proprietary · active
+Version 0.44.0 · Android (arm64) · Proprietary · active
 
 ## Download
 
-https://github.com/eVersor-HN/LLM/releases/download/v0.43.0/LLM-0.43.0-arm64.apk
+https://github.com/eVersor-HN/EV-ASSISTANT/releases/download/v0.44.0/EV-ASSISTANT-0.44.0-arm64.apk
 
 1. Download the APK.
 2. Verify the hash (see Verify).
 3. Allow installation from the browser or file manager if Android asks.
-4. Open the app, import a model file (GGUF), start a chat.
+4. Open the app, add a model file (GGUF), tap it in the list, start a chat.
 
-Updating: 0.14.2 and newer install over the existing app and keep all chats. Older versions must be uninstalled once; the signing key changed in 0.14.2.
+Updating: installs over LLM 0.14.2 and newer (former name) and keeps all chats. Older versions must be uninstalled once; the signing key changed in 0.14.2.
 
 ## Verify
 
 ```
-LLM-0.43.0-arm64.apk
-405ba7b90777c31877712949e1c4ad5cc9d4f2c37332615e0ade243301788b26
+EV-ASSISTANT-0.44.0-arm64.apk
+26e5ce22cd2b468e5044657e6f83ec2ce1abc0595b6a36fb94c699c1b6af3bee
 ```
 
 ```
-Windows: Get-FileHash .\LLM-0.43.0-arm64.apk -Algorithm SHA256
-Linux:   sha256sum LLM-0.43.0-arm64.apk
-macOS:   shasum -a 256 LLM-0.43.0-arm64.apk
+Windows: Get-FileHash .\EV-ASSISTANT-0.44.0-arm64.apk -Algorithm SHA256
+Linux:   sha256sum EV-ASSISTANT-0.44.0-arm64.apk
+macOS:   shasum -a 256 EV-ASSISTANT-0.44.0-arm64.apk
 ```
 
 The hash must match. Reference: release notes and SHA256SUMS.txt.
@@ -34,6 +34,7 @@ The hash must match. Reference: release notes and SHA256SUMS.txt.
 
 ### Chat
 - Chat history stored on the device.
+- Side panel with sampler presets, own presets, sampler values, context and MoE switches.
 - Long replies continue automatically instead of stopping at the output limit.
 - Markdown rendering including tables.
 - Four effort levels above the message box: Fast, Normal, Thorough, Maximum. Each shows its maximum duration on the loaded model.
@@ -47,7 +48,9 @@ The hash must match. Reference: release notes and SHA256SUMS.txt.
 - Behaviour presets from strictly safe to unrestricted, plus own presets.
 
 ### Models
-- Any GGUF model file supplied by the user.
+- Any GGUF model file supplied by the user. Engine: llama.cpp 1.2.0.
+- The empty chat lists the models; one tap loads a model.
+- Hardware chosen automatically per model by measurement: CPU, Hexagon NPU, multi-token prediction.
 - Mixture-of-Experts models larger than free memory run by reading experts from storage on demand.
 - Multi-part models (two or three files) import as one model.
 - Required free memory shown per model before loading; free memory and CPU temperature shown live.
@@ -82,9 +85,10 @@ The hash must match. Reference: release notes and SHA256SUMS.txt.
 
 ## Privacy
 
-- Network: none by default. Two optional features use the network, both off by default:
+- Network: none by default. Three optional features use the network, all off by default:
   - Web search, open webpage, crawl: sends the query text or the URL to the configured provider (built-in browser or own SearXNG). Chat history and system prompt are not sent. Every request needs approval.
   - Local API server: loopback only, LAN on request, bearer token required.
+  - NPU support: one download of the llama.cpp Snapdragon package from github.com on request; alternatively installed from a file.
 - Permissions:
   - Internet, network state — optional web tools and local API server.
   - Foreground service, wake lock — keep generating while the app is in the background or the screen is off.
@@ -100,6 +104,9 @@ The hash must match. Reference: release notes and SHA256SUMS.txt.
 - Output is produced by the model and can be wrong. See DISCLAIMER.md.
 - Speed depends on device and model file. A model much larger than free memory reads heavily from storage.
 - Dense models and MoE models outside the supported families must fit into free memory; otherwise generation takes several seconds per token.
+- Multi-part models do not stream experts and must fit into free memory.
+- The GPU (OpenCL) is not used automatically: on Adreno it produced wrong MoE routing and engine aborts.
+- The NPU needs a one-time 71 MB download or the package file.
 - LAN mode of the local API server uses plain HTTP.
 - The address filter of the web tools does not stop DNS rebinding. See SECURITY.md.
 - A rooted or compromised device defeats the app lock.
@@ -109,7 +116,8 @@ The hash must match. Reference: release notes and SHA256SUMS.txt.
 GGUF files from Hugging Face. Recommended start: Qwen3-30B-A3B, quantization Q4_K_M (about 18 GB).
 
 MoE families that run larger than free memory:
-- Qwen3 MoE, Qwen2 MoE, Qwen3-VL and Qwen2-VL MoE, Qwen3.5 MoE
+- Qwen4 MoE, Qwen3 MoE, Qwen3-Next, Qwen2 MoE, Qwen3-VL and Qwen2-VL MoE, Qwen3.5 MoE
+- DeepSeek V2 to V4.1, Kimi, GLM-5, ERNIE 4.5 MoE, Granite MoE, Phi MoE
 - Gemma 4 MoE
 - gpt-oss (20B, 120B)
 - LFM2 and LFM2.5 MoE
@@ -121,7 +129,7 @@ MoE families that run larger than free memory:
 - dots.llm1
 - MiniMax M2
 
-Multi-part files: select all parts in the file picker (long-press the first, tap the rest) and choose "Import a copy".
+Multi-part files: select all parts in the file picker (long-press the first, tap the rest). They are copied into the app.
 
 Quantization:
 - `Q4_0` — runs on the GPU path.

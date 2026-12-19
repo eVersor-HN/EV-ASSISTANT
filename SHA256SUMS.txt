@@ -1,6 +1,7 @@
 # Authoritative SHA-256 of the uploaded release asset. Matches the release notes and the
 # README byte-for-byte.
 
+26e5ce22cd2b468e5044657e6f83ec2ce1abc0595b6a36fb94c699c1b6af3bee  EV-ASSISTANT-0.44.0-arm64.apk
 405ba7b90777c31877712949e1c4ad5cc9d4f2c37332615e0ade243301788b26  LLM-0.43.0-arm64.apk
 ef85589433003687c5bc7d1e2a112e13fb56ef561e5afd5330952861facd6c2f  LLM-0.42.0-arm64.apk
 0cfc56d3ebb6eba927804c51f26d45cebec61ef5f2a7169c6135a572e03ea93e  LLM-0.41.0-arm64.apk

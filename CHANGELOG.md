@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.44.0 — 2026-12-19
+
+### Added
+- Automatic hardware choice per model: on first load the app measures CPU (two thread counts), Hexagon NPU and multi-token prediction, compares the output with the CPU result and uses the fastest correct setup. Result is stored and measured again after an app update or a hardware change.
+- Hexagon NPU support on Snapdragon phones: one-time download of the official llama.cpp Snapdragon package (71 MB, SHA-256 checked), or install from the package file without internet.
+- Multi-token prediction for models with an MTP head; kept only where it is at least 10 % faster.
+- Model list on the empty chat: one tap loads a model and the chat is ready.
+- Side panel on the right (swipe left or the slider symbol): presets, own presets, sampler values, answer length, context, threads, hardware, MoE switches.
+- New design: 10 colour palettes (default Corp Red), light variant, IBM Plex Sans and Mono, Chakra Petch, Space Grotesk, text size up to 170 %, animations Smooth or Instant.
+- A working indicator for every operation that takes time: model load, measuring, downloads, backups, tool calls.
+- New app icon.
+- Model support from llama.cpp 1.2.0, including Qwen4 MoE.
+- Expert streaming for Qwen4 MoE, Qwen3-Next, DeepSeek V2 to V4.1, Kimi, GLM-5, ERNIE 4.5 MoE, Granite MoE, Phi MoE and further MoE families, and for files with combined gate and up expert weights.
+- gpt-oss reasoning is shown as a collapsed reasoning block.
+
+### Changed
+- Inference engine updated from llama.cpp b10015 to 1.2.0.
+- Expert cache keeps frequently used experts (decayed frequency instead of least recently used) and shrinks itself when Android reclaims its memory.
+- The welcome dialog and the reply-length question for new chats are removed.
+- The add-model dialog is shortened; choices are "Copy" and "Use in place".
+- Sliders react to horizontal drags only.
+
+### Fixed
+- Models added with "Use in place" failed to load when expert streaming was active.
+- A truncated model file is reported instead of being read as expert weights.
+- An engine abort is reported on the next start, and the hardware that caused it is no longer used for that model.
+
 ## 0.43.0 — 2026-09-06
 
 ### Added

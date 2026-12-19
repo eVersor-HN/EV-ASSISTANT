@@ -1,6 +1,6 @@
 # Disclaimer
 
-**LLM is a tool for running a language model you supply. It ships with no model.** What the app
+**EV-ASSISTANT is a tool for running a language model you supply. It ships with no model.** What the app
 writes is produced by that file, on your device, and is not a statement by eVersor-HN.
 
 ## Output
