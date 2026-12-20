@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.46.0 — 2026-12-20
+
+### Added
+- Selection of several chats in the drawer: hold one chat and slide over the others; the bar at the bottom deletes them together.
+
+### Fixed
+- Opening the drawer closes the keyboard; the chat behind a delete dialog no longer jumps.
+
 ## 0.45.0 — 2026-12-20
 
 ### Added

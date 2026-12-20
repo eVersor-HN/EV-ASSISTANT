@@ -2,13 +2,13 @@
 
 AI chat for Android that runs on the device. Automatic CPU and NPU selection, models larger than free memory, 58 built-in cards. Offline, no account, no telemetry. Proprietary.
 
-Version 0.45.0 · Android (arm64) · Proprietary · active
+Version 0.46.0 · Android (arm64) · Proprietary · active
 
 ![](docs/screenshot.png)
 
 ## Download
 
-https://github.com/eVersor-HN/EV-ASSISTANT/releases/download/v0.45.0/EV-ASSISTANT-0.45.0-arm64.apk
+https://github.com/eVersor-HN/EV-ASSISTANT/releases/download/v0.46.0/EV-ASSISTANT-0.46.0-arm64.apk
 
 1. Download the APK.
 2. Verify the hash (see Verify).
@@ -20,14 +20,14 @@ Updating: installs over LLM 0.14.2 and newer (former name) and keeps all chats. 
 ## Verify
 
 ```
-EV-ASSISTANT-0.45.0-arm64.apk
-21ac63d91c71ac8034b1b059c59027047c3802007b9097998a968891b6213500
+EV-ASSISTANT-0.46.0-arm64.apk
+b5a0d424e507cbc9c08b55a8a0e034a3d330ea191c93980bcbd223c0a61faa4e
 ```
 
 ```
-Windows: Get-FileHash .\EV-ASSISTANT-0.45.0-arm64.apk -Algorithm SHA256
-Linux:   sha256sum EV-ASSISTANT-0.45.0-arm64.apk
-macOS:   shasum -a 256 EV-ASSISTANT-0.45.0-arm64.apk
+Windows: Get-FileHash .\EV-ASSISTANT-0.46.0-arm64.apk -Algorithm SHA256
+Linux:   sha256sum EV-ASSISTANT-0.46.0-arm64.apk
+macOS:   shasum -a 256 EV-ASSISTANT-0.46.0-arm64.apk
 ```
 
 The hash must match. Reference: release notes and SHA256SUMS.txt.
@@ -36,6 +36,7 @@ The hash must match. Reference: release notes and SHA256SUMS.txt.
 
 ### Chat
 - Chat history stored on the device.
+- Several chats deleted at once: hold one chat in the drawer and slide over the others.
 - Side panel with sampler presets, own presets, sampler values, context and MoE switches.
 - Long replies continue automatically instead of stopping at the output limit.
 - Markdown rendering including tables.
