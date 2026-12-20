@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.45.0 — 2026-12-20
+
+### Added
+- Eight new cards: backup power, gas smell and carbon monoxide, sanitation without water, bites and stings, offline translator, over-the-counter medicines, heat, and caring for children, older people and pets.
+- Crisis line and poison-control numbers for Germany, Austria, Switzerland, the UK and the US in the cards that need them.
+- Hardware measurement also tries all cores on processors without efficiency cores, such as the Snapdragon 8 Elite and 8 Elite Gen 5.
+
+### Changed
+- Built-in cards answer as practical experts in the language the user writes in, without narrated scenes.
+- Emergency cards (gas, accident scene, first aid, bites, panic) start with the Fast effort level.
+- First aid and accident scene, the two friend cards, the two water cards and the two radio cards have separate scopes and labels.
+- Safety content corrected: CPR rate and depth, defibrillator, tourniquet, water disinfection dose, emergency calls without SIM card, candle fires, live current, wild garlic lookalikes.
+- Cards changed in an update reach existing installations; cards the user edited are kept.
+
+### Fixed
+- gpt-oss in card chats used the wrong chat format and ignored the card.
+- Earlier replies were sent back to the model including their reasoning.
+- gpt-oss reasoning was shown as answer text when the model started without a channel marker.
+- Deleted built-in cards could return after an update.
+
 ## 0.44.0 — 2026-12-19
 
 ### Added

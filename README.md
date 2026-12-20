@@ -1,14 +1,14 @@
 # EV-ASSISTANT
 
-AI chat for Android that runs on the device. Automatic CPU and NPU selection, models larger than free memory, 50 built-in cards. Offline, no account, no telemetry. Proprietary.
+AI chat for Android that runs on the device. Automatic CPU and NPU selection, models larger than free memory, 58 built-in cards. Offline, no account, no telemetry. Proprietary.
 
-Version 0.44.0 · Android (arm64) · Proprietary · active
+Version 0.45.0 · Android (arm64) · Proprietary · active
 
 ![](docs/screenshot.png)
 
 ## Download
 
-https://github.com/eVersor-HN/EV-ASSISTANT/releases/download/v0.44.0/EV-ASSISTANT-0.44.0-arm64.apk
+https://github.com/eVersor-HN/EV-ASSISTANT/releases/download/v0.45.0/EV-ASSISTANT-0.45.0-arm64.apk
 
 1. Download the APK.
 2. Verify the hash (see Verify).
@@ -20,14 +20,14 @@ Updating: installs over LLM 0.14.2 and newer (former name) and keeps all chats. 
 ## Verify
 
 ```
-EV-ASSISTANT-0.44.0-arm64.apk
-13f4bccbc04dee61c6e393c1eaec500740000db42ebb1d2214de53875230abe5
+EV-ASSISTANT-0.45.0-arm64.apk
+21ac63d91c71ac8034b1b059c59027047c3802007b9097998a968891b6213500
 ```
 
 ```
-Windows: Get-FileHash .\EV-ASSISTANT-0.44.0-arm64.apk -Algorithm SHA256
-Linux:   sha256sum EV-ASSISTANT-0.44.0-arm64.apk
-macOS:   shasum -a 256 EV-ASSISTANT-0.44.0-arm64.apk
+Windows: Get-FileHash .\EV-ASSISTANT-0.45.0-arm64.apk -Algorithm SHA256
+Linux:   sha256sum EV-ASSISTANT-0.45.0-arm64.apk
+macOS:   shasum -a 256 EV-ASSISTANT-0.45.0-arm64.apk
 ```
 
 The hash must match. Reference: release notes and SHA256SUMS.txt.
@@ -43,10 +43,11 @@ The hash must match. Reference: release notes and SHA256SUMS.txt.
 - Thinking budget enforced by the app; reasoning ends when the budget is spent.
 
 ### Cards
-- 50 built-in cards in six groups: Urban survival, Wilderness, Tech, Repair and build, Everyday, People.
+- 58 built-in cards in six groups: Urban survival, Wilderness, Tech, Repair and build, Everyday, People.
+- Built-in cards answer as practical experts in the language the user writes in; emergency cards answer without a long reasoning phase.
 - Cards are written to disagree where needed, not to agree with the user.
-- Safety limits per card: foraging never confirms a plant as edible, first aid and symptoms name the point to call emergency services, electrical work names what requires an electrician.
-- Import of own cards, kept in a separate section.
+- Safety limits per card: foraging never confirms a plant as edible and names deadly lookalikes first, first aid and symptoms name the point to call emergency services, electrical work names what requires an electrician. Crisis and poison-control numbers for Germany, Austria, Switzerland, the UK and the US are built in.
+- Import of own cards, kept in a separate section. Deleted built-in cards stay deleted.
 - Behaviour presets from strictly safe to unrestricted, plus own presets.
 
 ### Models
